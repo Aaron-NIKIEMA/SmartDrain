@@ -89,6 +89,14 @@ class Tournee(Base):
     plan: Mapped[dict] = mapped_column(JSON)
 
 
+class Connexion(Base):
+    """Sessions ouvertes. En base, pour qu'un redémarrage ne déconnecte pas les agents."""
+    __tablename__ = "connexions"
+    jeton_hash: Mapped[str] = mapped_column(primary_key=True)
+    role: Mapped[str]  # gestionnaire | agent
+    expire_le: Mapped[float]
+
+
 def creer_moteur(url: str):
     moteur = create_engine(url)
     if moteur.dialect.name == "sqlite":

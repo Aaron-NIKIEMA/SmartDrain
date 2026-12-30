@@ -1,18 +1,16 @@
 import { useEffect, useMemo, useState } from 'react'
 import { MapContainer, Marker, Polyline, ScaleControl, useMap, useMapEvents } from 'react-leaflet'
 import L from 'leaflet'
-import { api, heure, nombre, useDonnees } from './api.js'
+import { api, heure, km, nombre, useDonnees } from './api.js'
 import { Badge, BoutonVidange, Coupure, Dialogue, Entete, ETATS, Icone, svg } from './composants.jsx'
 import { CENTRE, Fond } from './Carte.jsx'
 
-const km = (m) => m < 1000 ? `${Math.round(m)} m` : `${(m / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} km`
-
 // Seuls un numéro, un état et des icônes locales entrent dans ce HTML.
-const repere = (ordre, etat, fait, choisi) => L.divIcon({
+export const repere = (ordre, etat, fait, choisi) => L.divIcon({
   className: '', iconSize: [52, 28], iconAnchor: [26, 14],
   html: `<span class="marqueur etape ${fait ? 'normal' : etat} ${choisi ? 'choisi' : ''}">${ordre}${svg(fait ? 'check_circle' : ETATS[etat].icone)}</span>`,
 })
-const depotIcone = L.divIcon({
+export const depotIcone = L.divIcon({
   className: '', iconSize: [84, 28], iconAnchor: [42, 14],
   html: `<span class="marqueur depot">${svg('local_shipping')}Dépôt</span>`,
 })

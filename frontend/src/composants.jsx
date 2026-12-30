@@ -14,13 +14,16 @@ import water from '@material-symbols/svg-400/outlined/water.svg?raw'
 import route from '@material-symbols/svg-400/outlined/route.svg?raw'
 import local_shipping from '@material-symbols/svg-400/outlined/local_shipping.svg?raw'
 import play_arrow from '@material-symbols/svg-400/outlined/play_arrow.svg?raw'
+import cloud_off from '@material-symbols/svg-400/outlined/cloud_off.svg?raw'
+import near_me from '@material-symbols/svg-400/outlined/near_me.svg?raw'
+import directions from '@material-symbols/svg-400/outlined/directions.svg?raw'
 import add_location_alt from '@material-symbols/svg-400/outlined/add_location_alt.svg?raw'
 import { duree } from './api.js'
 
 const ICONES = {
   error, warning, check_circle, sensors_off, water_damage, location_on, refresh,
   notifications_active, map, engineering, delete_sweep, water, add_location_alt,
-  route, local_shipping, play_arrow,
+  cloud_off, near_me, directions, route, local_shipping, play_arrow,
 }
 export const svg = (nom) => ICONES[nom]
 export const Icone = ({ nom }) =>

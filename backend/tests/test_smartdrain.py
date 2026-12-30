@@ -5,7 +5,7 @@ from smartdrain import app as module_app
 from smartdrain import surveillance as sv
 from smartdrain.tournee import Reseau
 
-MDP = "secret-de-test"
+MDP, MDP_AGENT = "secret-de-test", "secret-agent"
 PANIER = {"nom": "Test", "lat": 12.37, "lon": -1.52, "intervalle_s": 60}
 
 
@@ -20,8 +20,8 @@ class Banc:
         (tmp_path / "dist" / "index.html").write_text("accueil")
         (tmp_path / "secret.txt").write_text("secret")
         self.demarrage = self.t
-        self.app = module_app.creer_app(f"sqlite:///{tmp_path}/t.db", MDP, tmp_path / "dist", False,
-                                        Reseau([], []))
+        self.app = module_app.creer_app(f"sqlite:///{tmp_path}/t.db", MDP, MDP_AGENT, tmp_path / "dist",
+                                        False, Reseau([], []))
         self.c = TestClient(self.app)
         self.c.post("/api/connexion", json={"mot_de_passe": MDP}).raise_for_status()
         r = self.c.post("/api/points", json=PANIER)
@@ -214,6 +214,51 @@ def test_gestion_protegee(b):
     assert "cle" not in str(anonyme.get("/api/points").json())
     b.c.delete("/api/connexion")
     assert b.c.delete(url).status_code == 401
+
+
+def test_vidange_envoyee_en_retard(b):
+    """Vidé hors ligne : le capteur a déjà mesuré la baisse quand l'action arrive."""
+    b.mesurer(90); b.mesurer(90)
+    b.mesurer(5, avance=600)
+    assert len(b.alertes()) == 1
+    b.vider(action_id="tard", age_s=300)
+    v = b.point["vidange"]
+    assert v["statut"] == "confirmee" and v["declaree_le"] == b.t - 300
+    assert b.alertes() == []
+
+
+def test_vidange_en_retard_panier_deja_rempli_de_nouveau(b):
+    b.mesurer(90); b.mesurer(90); b.mesurer(5); b.mesurer(50); b.mesurer(85); b.mesurer(86)
+    b.vider(age_s=200)  # juste avant la mesure à 5 %
+    assert b.point["vidange"]["statut"] == "confirmee"
+    assert len(b.alertes()) == 1 and b.point["etat"] == "vider"
+
+
+def test_vidange_plus_ancienne_que_la_derniere_ignoree(b):
+    b.mesurer(90); b.mesurer(90); b.vider(action_id="a"); b.mesurer(5)
+    avant = b.point["vidange"]
+    b.vider(action_id="b", age_s=500)
+    assert b.point["vidange"] == avant
+
+
+def test_profil_agent(b):
+    b.mesurer(90); b.mesurer(90)
+    agent = TestClient(b.app)
+    assert agent.post("/api/connexion", json={"mot_de_passe": MDP_AGENT}).json()["role"] == "agent"
+    assert agent.get("/api/connexion").json() == {"connecte": True, "role": "agent"}
+    assert agent.post(f"/api/points/{b.id}/vidange", json={}).status_code == 200
+    refus = [agent.post("/api/tournee"), agent.delete("/api/tournee"), agent.post("/api/points", json=PANIER),
+             agent.delete(f"/api/points/{b.id}"), agent.put("/api/depot", json={"lat": 1, "lon": 1})]
+    assert [r.status_code for r in refus] == [403] * 5
+    b.t += 31 * 86400
+    assert agent.get("/api/connexion").json()["connecte"] is False
+
+
+def test_session_conservee_apres_redemarrage(b, tmp_path):
+    relance = module_app.creer_app(f"sqlite:///{tmp_path}/t.db", MDP, MDP_AGENT, tmp_path / "dist",
+                                   False, Reseau([], []))
+    c = TestClient(relance, cookies=b.c.cookies)
+    assert c.get("/api/connexion").json()["role"] == "gestionnaire"
 
 
 def test_saisie_invalide(b):

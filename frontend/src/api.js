@@ -55,6 +55,7 @@ export function duree(s) {
   return `${Math.floor(s / 86400)} j`
 }
 export const heure = (t) => new Date(t * 1000).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
+export const km = (m) => m < 1000 ? `${Math.round(m)} m` : `${(m / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} km`
 export const nombre = (v, unite) =>
   v == null ? '—' : `${Math.round(v)} ${unite}`
 

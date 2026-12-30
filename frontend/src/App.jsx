@@ -1,47 +1,22 @@
 import { useEffect, useRef, useState } from 'react'
 import { Navigate, NavLink, Route, Routes } from 'react-router-dom'
 import { api, useDonnees } from './api.js'
-import { Dialogue, Icone } from './composants.jsx'
+import { Icone } from './composants.jsx'
+import Connexion from './Connexion.jsx'
 import Carte from './Carte.jsx'
 import Tournee from './Tournee.jsx'
 import Alertes from './Alertes.jsx'
 import Points from './Points.jsx'
 
-function Connexion({ fini, fermer }) {
-  const [mdp, setMdp] = useState('')
-  const [erreur, setErreur] = useState('')
-  async function valider(e) {
-    e.preventDefault()
-    try {
-      await api('/connexion', { methode: 'POST', corps: { mot_de_passe: mdp } })
-      fini()
-    } catch (e) { setErreur(e.message) }
-  }
-  return (
-    <Dialogue titre="Connexion du gestionnaire" fermer={fermer}>
-      <form onSubmit={valider}>
-        <label>Mot de passe
-          <input type="password" autoComplete="current-password" autoFocus required value={mdp} onChange={(e) => setMdp(e.target.value)} />
-        </label>
-        {erreur && <p className="erreur" role="alert">{erreur}</p>}
-        <div className="actions">
-          <button type="button" className="bouton" onClick={fermer}>Annuler</button>
-          <button className="bouton principal">Se connecter</button>
-        </div>
-      </form>
-    </Dialogue>
-  )
-}
-
 export default function App() {
   const points = useDonnees('/points')
   const ouvertes = useDonnees('/alertes?statut=ouvertes')
-  const [connecte, setConnecte] = useState(false)
+  const [role, setRole] = useState(null) // gestionnaire | agent | null
   const [demande, setDemande] = useState(false)
   const [message, setMessage] = useState('')
   const enAttente = useRef(null)
 
-  useEffect(() => { api('/connexion').then((r) => setConnecte(r.connecte)).catch(() => {}) }, [])
+  useEffect(() => { api('/connexion').then((r) => setRole(r.role)).catch(() => {}) }, [])
   useEffect(() => {
     if (!message) return
     const id = setTimeout(() => setMessage(''), 6000)
@@ -58,24 +33,24 @@ export default function App() {
       return r
     } catch (e) {
       if (e.statut !== 401) { setMessage(e.message); return undefined }
-      setConnecte(false)
+      setRole(null)
       setDemande(true)
       return new Promise((resolve) => { enAttente.current = () => resolve(agir(action)) })
     }
   }
-  function fermerConnexion(ok) {
+  function fermerConnexion(r) {
     setDemande(false)
     const suite = enAttente.current
     enAttente.current = null
-    if (ok) { setConnecte(true); suite?.() }
+    if (r) { setRole(r.role); suite?.() }
   }
   const declarer = (p) => {
     const corps = { action_id: `${Date.now()}-${Math.random().toString(36).slice(2)}` }
     return agir(() => api(`/points/${p.id}/vidange`, { methode: 'POST', corps }))
   }
   async function basculer() {
-    if (!connecte) return setDemande(true)
-    try { await api('/connexion', { methode: 'DELETE' }); setConnecte(false) } catch (e) { setMessage(e.message) }
+    if (!role) return setDemande(true)
+    try { await api('/connexion', { methode: 'DELETE' }); setRole(null) } catch (e) { setMessage(e.message) }
   }
 
   const nb = ouvertes.donnees?.nb_ouvertes ?? 0
@@ -96,8 +71,8 @@ export default function App() {
         </nav>
         <button className="profil" onClick={basculer}>
           <span className="avatar"><Icone nom="engineering" /></span>
-          <span><strong>{connecte ? 'Gestionnaire' : 'Consultation'}</strong>
-            <small>{connecte ? 'Se déconnecter' : 'Se connecter'}</small></span>
+          <span><strong>{{ gestionnaire: 'Gestionnaire', agent: 'Agent' }[role] ?? 'Consultation'}</strong>
+            <small>{role ? 'Se déconnecter' : 'Se connecter'}</small></span>
         </button>
       </aside>
       <main>
@@ -109,7 +84,7 @@ export default function App() {
           <Route path="*" element={<Navigate to="/carte" replace />} />
         </Routes>
       </main>
-      {demande && <Connexion fini={() => fermerConnexion(true)} fermer={() => fermerConnexion(false)} />}
+      {demande && <Connexion titre="Connexion" fini={fermerConnexion} fermer={() => fermerConnexion(null)} />}
       {message && <p className="message" role="alert">{message}</p>}
     </div>
   )

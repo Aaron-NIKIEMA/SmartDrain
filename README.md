@@ -16,6 +16,25 @@ Puis ouvrir http://127.0.0.1:8000. Le mot de passe du gestionnaire est dans
 `backend/data/mot_de_passe.txt` (ou la variable `SMARTDRAIN_MOT_DE_PASSE`).
 Les positions des paniers de démo sont approximatives.
 
+## Espace agent (téléphone)
+
+`/agent` est une application installable (PWA) : tournée en cours, itinéraire et bouton « Panier vidé ».
+L'agent a son propre mot de passe (`backend/data/mot_de_passe_agent.txt` ou `SMARTDRAIN_MOT_DE_PASSE_AGENT`) ;
+il peut déclarer des vidanges, mais pas modifier les points ni la tournée.
+
+Hors ligne, la dernière tournée reste affichée et les vidanges sont gardées dans le téléphone,
+puis envoyées avec leur heure réelle au retour du réseau. Le fond de carte, lui, demande Internet.
+
+L'installation et le mode hors ligne exigent HTTPS sur un téléphone. Pour une démo, avec
+[cloudflared](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/) :
+
+```bash
+./demarrer.sh --demo
+cloudflared tunnel --url http://127.0.0.1:8000   # puis ouvrir l'adresse https affichée + /agent
+```
+
+Cette adresse est accessible à toute personne qui la connaît : arrêter le tunnel après la démo.
+
 ## Envoi d'une mesure (ESP32 ou simulateur)
 
 ```

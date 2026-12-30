@@ -12,12 +12,12 @@ from pathlib import Path
 from fastapi import Cookie, Depends, FastAPI, Header, HTTPException, Query, Request, Response
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session, joinedload, sessionmaker
 
 from . import surveillance as sv
 from . import tournee as tr
-from .modeles import Alerte, Depot, Mesure, Point, Tournee, Vidange, creer_moteur
+from .modeles import Alerte, Connexion, Depot, Mesure, Point, Tournee, Vidange, creer_moteur
 
 RACINE = Path(__file__).resolve().parents[2]
 DONNEES = RACINE / "backend" / "data"
@@ -33,11 +33,11 @@ def nouvelle_cle() -> str:
     return "sd_" + secrets.token_urlsafe(24)
 
 
-def lire_mot_de_passe() -> str:
+def lire_mot_de_passe(variable: str, nom_fichier: str) -> str:
     """Variable d'environnement, sinon un mot de passe aléatoire gardé dans data/."""
-    if mdp := os.environ.get("SMARTDRAIN_MOT_DE_PASSE"):
+    if mdp := os.environ.get(variable):
         return mdp
-    fichier = DONNEES / "mot_de_passe.txt"
+    fichier = DONNEES / nom_fichier
     if not fichier.exists():
         DONNEES.mkdir(parents=True, exist_ok=True)
         fichier.touch(mode=0o600)
@@ -74,23 +74,30 @@ class MesureEntree(BaseModel):
 
 
 class VidangeEntree(BaseModel):
+    # Temps écoulé depuis la vidange, si le téléphone était hors ligne.
+    age_s: float = Field(0, ge=0, le=7 * 86400, allow_inf_nan=False)
     action_id: str | None = Field(None, min_length=1, max_length=64)
 
 
-class Connexion(BaseModel):
+class ConnexionEntree(BaseModel):
     mot_de_passe: str = Field(max_length=200)
 
 
 def creer_app(url_base: str | None = None, mot_de_passe: str | None = None,
+              mot_de_passe_agent: str | None = None,
               dist: Path = RACINE / "frontend" / "dist", surveiller=True,
               reseau: tr.Reseau | None = None) -> FastAPI:
     if url_base is None:
         DONNEES.mkdir(parents=True, exist_ok=True)
         url_base = os.environ.get("SMARTDRAIN_DB", f"sqlite:///{DONNEES / 'smartdrain.db'}")
-    mot_de_passe = mot_de_passe or lire_mot_de_passe()
+    mots_de_passe = {
+        "gestionnaire": mot_de_passe
+        or lire_mot_de_passe("SMARTDRAIN_MOT_DE_PASSE", "mot_de_passe.txt"),
+        "agent": mot_de_passe_agent
+        or lire_mot_de_passe("SMARTDRAIN_MOT_DE_PASSE_AGENT", "mot_de_passe_agent.txt"),
+    }
     ouvrir_session = sessionmaker(creer_moteur(url_base), expire_on_commit=False)
     demarrage = time.time()
-    jetons: set[str] = set()
     # Un seul traitement d'écriture à la fois : une mesure et la surveillance
     # ne peuvent pas ouvrir deux fois la même alerte.
     verrou = threading.Lock()
@@ -128,12 +135,22 @@ def creer_app(url_base: str | None = None, mot_de_passe: str | None = None,
         with ouvrir_session() as s:
             yield s
 
-    def connecte(jeton: str | None = Cookie(None, alias="smartdrain")) -> bool:
-        return jeton in jetons
+    def role(jeton: str | None = Cookie(None, alias="smartdrain")) -> str | None:
+        if not jeton:
+            return None
+        with ouvrir_session() as s:
+            c = s.get(Connexion, hacher(jeton))
+            return c.role if c and c.expire_le > time.time() else None
 
-    def gestionnaire(ok: bool = Depends(connecte)):
-        if not ok:
+    def equipe(r: str | None = Depends(role)):
+        """Agent ou gestionnaire."""
+        if not r:
             raise HTTPException(401, "Connectez-vous pour effectuer cette action.")
+
+    def gestionnaire(r: str | None = Depends(role)):
+        equipe(r)
+        if r != "gestionnaire":
+            raise HTTPException(403, "Action réservée au gestionnaire.")
 
     def trouver(s: Session, point_id: int) -> Point:
         point = s.get(Point, point_id)
@@ -211,23 +228,32 @@ def creer_app(url_base: str | None = None, mot_de_passe: str | None = None,
 
     # --- Actions du gestionnaire --------------------------------------------
     @app.post("/api/connexion")
-    def se_connecter(c: Connexion, requete: Request, reponse: Response):
-        if not hmac.compare_digest(c.mot_de_passe.encode(), mot_de_passe.encode()):
+    def se_connecter(c: ConnexionEntree, requete: Request, reponse: Response):
+        r = next((r for r, mdp in mots_de_passe.items()
+                  if hmac.compare_digest(c.mot_de_passe.encode(), mdp.encode())), None)
+        if not r:
             time.sleep(0.5)  # ralentit les essais répétés
             raise HTTPException(401, "Mot de passe incorrect.")
         jeton = secrets.token_urlsafe(32)
-        jetons.add(jeton)
+        # L'agent reste connecté 30 jours : il peut être sans réseau au mauvais moment.
+        duree = 30 * 86400 if r == "agent" else 12 * 3600
+        now = time.time()
+        with verrou, ouvrir_session.begin() as s:
+            s.execute(delete(Connexion).where(Connexion.expire_le <= now))
+            s.add(Connexion(jeton_hash=hacher(jeton), role=r, expire_le=now + duree))
         reponse.set_cookie("smartdrain", jeton, httponly=True, samesite="strict",
-                           secure=requete.url.scheme == "https", max_age=12 * 3600)
-        return {"connecte": True}
+                           secure=requete.url.scheme == "https", max_age=duree)
+        return {"connecte": True, "role": r}
 
     @app.get("/api/connexion")
-    def suis_je_connecte(ok: bool = Depends(connecte)):
-        return {"connecte": ok}
+    def suis_je_connecte(r: str | None = Depends(role)):
+        return {"connecte": r is not None, "role": r}
 
     @app.delete("/api/connexion")
     def se_deconnecter(reponse: Response, jeton: str | None = Cookie(None, alias="smartdrain")):
-        jetons.discard(jeton)
+        if jeton:
+            with verrou, ouvrir_session.begin() as s:
+                s.execute(delete(Connexion).where(Connexion.jeton_hash == hacher(jeton)))
         reponse.delete_cookie("smartdrain")
         return {"connecte": False}
 
@@ -268,7 +294,7 @@ def creer_app(url_base: str | None = None, mot_de_passe: str | None = None,
             trouver(s, point_id).cle_hash = hacher(cle)
         return {"cle": cle}
 
-    @app.post("/api/points/{point_id}/vidange", dependencies=[Depends(gestionnaire)])
+    @app.post("/api/points/{point_id}/vidange", dependencies=[Depends(equipe)])
     def declarer_vidange(point_id: int, v: VidangeEntree):
         now = time.time()
         with verrou, ouvrir_session.begin() as s:
@@ -276,10 +302,19 @@ def creer_app(url_base: str | None = None, mot_de_passe: str | None = None,
             derniere = sv.derniere_vidange(s, point)
             deja = v.action_id and s.scalar(select(Vidange.id).where(
                 Vidange.point_id == point.id, Vidange.action_id == v.action_id))
-            if not deja and not (derniere and derniere.statut == "en_attente"):
-                m = next(iter(sv.dernieres_mesures(s, point, 1)), None)
-                s.add(Vidange(point_id=point.id, action_id=v.action_id, declaree_le=now,
-                              remplissage_avant=m and m.remplissage, eau_avant=m and m.eau))
+            declaree_le = now - v.age_s
+            depassee = derniere and (derniere.statut == "en_attente"
+                                     or derniere.declaree_le >= declaree_le)
+            if not deja and not depassee:
+                avant = s.scalars(
+                    select(Mesure).where(Mesure.point_id == point.id, Mesure.valide.is_(True),
+                                         Mesure.mesure_le <= declaree_le)
+                    .order_by(Mesure.mesure_le.desc(), Mesure.id.desc()).limit(1)).first()
+                s.add(Vidange(point_id=point.id, action_id=v.action_id, declaree_le=declaree_le,
+                              remplissage_avant=avant and avant.remplissage,
+                              eau_avant=avant and avant.eau))
+                if v.age_s:  # le capteur a pu mesurer entre-temps
+                    sv.evaluer_mesures(s, point, now)
                 s.flush()
             return decrire(s, point, now)
 

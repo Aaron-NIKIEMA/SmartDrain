@@ -63,6 +63,17 @@ def panier_vide(point: Point, vidange: Vidange, m: Mesure) -> bool:
     return avant is None or m.remplissage <= max(20, avant / 2)
 
 
+def _vu_vide(s: Session, point: Point, vidange: Vidange) -> bool:
+    """Une mesure prise après la vidange l'a-t-elle montrée ?
+
+    On regarde toutes les mesures, pas seulement la dernière : une vidange faite
+    hors ligne peut être envoyée des heures plus tard.
+    """
+    return any(panier_vide(point, vidange, m) for m in s.scalars(
+        select(Mesure).where(Mesure.point_id == point.id, Mesure.valide.is_(True),
+                             Mesure.mesure_le > vidange.declaree_le)))
+
+
 def evaluer_mesures(s: Session, point: Point, now: float, avec_marge=True) -> None:
     """À appeler après chaque mesure, ou après un changement de seuil."""
     s.flush()
@@ -74,9 +85,10 @@ def evaluer_mesures(s: Session, point: Point, now: float, avec_marge=True) -> No
     vidange = derniere_vidange(s, point)
     if vidange and vidange.statut == "en_attente":
         apres = [m for m in mesures if m.mesure_le > vidange.declaree_le]
-        if apres and panier_vide(point, vidange, apres[0]):
+        if _vu_vide(s, point, vidange):
             vidange.statut, vidange.verifiee_le = "confirmee", now
-            _resoudre(ouvertes, "panier", now, "Vidange confirmée par la mesure")
+            if panier_vide(point, vidange, mesures[0]):  # et pas déjà rempli de nouveau
+                _resoudre(ouvertes, "panier", now, "Vidange confirmée par la mesure")
         elif len(apres) == MESURES_CONCORDANTES and not any(
             panier_vide(point, vidange, m) for m in apres
         ):
