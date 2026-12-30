@@ -1,0 +1,322 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent terrain — SmartDrain</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#004442',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0B5D5B',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#4A6362',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#CAE5E3',
+        'on-secondary-container': '#061F1E',
+        'tertiary': '#5F2F16',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#7B452A',
+        'on-tertiary-container': '#FFFFFF',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000B',
+        'background': '#F8FAF9',
+        'on-background': '#191C1C',
+        'surface': '#F8FAF9',
+        'surface-dim': '#D8DAD9',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F4F3',
+        'surface-container': '#ECEEED',
+        'surface-container-high': '#E6E9E8',
+        'surface-container-highest': '#E0E3E2',
+        'on-surface': '#191C1C',
+        'surface-variant': '#DAE5E3',
+        'on-surface-variant': '#3F4948',
+        'outline': '#6F7978',
+        'outline-variant': '#BEC9C7',
+        'inverse-surface': '#2E3131',
+        'inverse-on-surface': '#EFF1F0',
+        'inverse-primary': '#8ED3CF',
+        'normal': '#006D30',
+        'on-normal': '#FFFFFF',
+        'normal-container': '#DCFCE7',
+        'on-normal-container': '#00210A',
+        'surveiller': '#C2410C',
+        'on-surveiller': '#FFFFFF',
+        'surveiller-container': '#FFEDD5',
+        'on-surveiller-container': '#390C00',
+        'vider': '#B91C1C',
+        'on-vider': '#FFFFFF',
+        'vider-container': '#FFDAD6',
+        'on-vider-container': '#410002',
+        'muet': '#444747',
+        'on-muet': '#FFFFFF',
+        'muet-container': '#E0E3E2',
+        'on-muet-container': '#191C1C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- En-tête mobile compact -->
+    <header class="bg-primary text-on-primary px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">water_damage</span>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg">SmartDrain</span>
+      </div>
+      <div class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">route</span>
+        <span id="step-counter" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">1 / 6</span>
+      </div>
+    </header>
+
+    <!-- Contenu principal utilisable à une main -->
+    <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Carte du prochain panier à vider -->
+      <section aria-label="Prochain panier à vider" class="bg-surface-container-lowest border-2 border-primary rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <!-- État + Distance -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span id="current-badge" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-vider-container text-on-vider-container">
+            <span id="current-badge-icon" class="material-symbols-outlined text-title-md text-vider" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">error</span>
+            <span id="current-badge-label" data-design-text-token="label-lg" class="font-label text-label-lg">À vider</span>
+          </span>
+          <div class="flex items-center gap-gutter-xs text-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">near_me</span>
+            <span id="current-distance" data-design-text-token="title-lg" class="font-mono text-title-lg tabular-nums">450 m</span>
+          </div>
+        </div>
+
+        <!-- Nom du panier -->
+        <h1 id="current-name" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">Av. Kwamé N&#39;Krumah — Nord</h1>
+
+        <!-- Niveau de remplissage bien lisible -->
+        <div class="bg-surface-container-low rounded p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Remplissage</span>
+            <span id="current-fill-text" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-vider tabular-nums">94 %</span>
+          </div>
+          <div class="w-full h-3.5 rounded-full bg-surface-container-high overflow-hidden">
+            <div id="current-fill-bar" class="h-full rounded-full bg-vider" style="width: 94%;"></div>
+          </div>
+        </div>
+
+        <!-- Petite carte d'approche -->
+        <div class="relative h-36 rounded border border-outline-variant bg-surface-container overflow-hidden">
+          <svg viewBox="0 0 340 150" preserveAspectRatio="xMidYMid slice" class="w-full h-full block select-none" role="img" aria-label="Plan d&#39;accès au panier">
+            <rect width="340" height="150" fill="#EFF1F0"></rect>
+            <g fill="#E6E9E8" stroke="#D8DAD9" stroke-width="1">
+              <rect x="16" y="12" width="88" height="48" rx="4"></rect>
+              <rect x="128" y="12" width="92" height="48" rx="4"></rect>
+              <rect x="242" y="12" width="82" height="48" rx="4"></rect>
+              <rect x="16" y="84" width="88" height="54" rx="4"></rect>
+              <rect x="128" y="84" width="92" height="54" rx="4"></rect>
+              <rect x="242" y="84" width="82" height="54" rx="4"></rect>
+            </g>
+            <g fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round">
+              <path d="M 0 72 L 340 72"></path>
+              <path d="M 116 0 L 116 150"></path>
+              <path d="M 230 0 L 230 150"></path>
+            </g>
+            <!-- Trajet vers le panier -->
+            <polyline points="72,72 230,72 230,36" fill="none" stroke="#004442" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"></polyline>
+            <!-- Position agent -->
+            <circle cx="72" cy="72" r="8" fill="#004442" stroke="#FFFFFF" stroke-width="2.5"></circle>
+          </svg>
+          <!-- Marqueur panier cible -->
+          <div style="left: 67.6%; top: 24%;" class="absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-vider text-on-vider border-2 border-surface-container-lowest shadow-md flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">error</span>
+          </div>
+        </div>
+
+        <!-- Boutons d'action larges pour utilisation à une main -->
+        <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+          <!-- Bouton secondaire : Itinéraire -->
+          <button type="button" id="btn-directions" class="w-full min-h-12 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-surface-container-lowest border-2 border-primary text-primary font-label text-title-md hover:bg-surface-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">directions</span>
+            <span data-design-text-token="title-md">Itinéraire</span>
+          </button>
+
+          <!-- Grand bouton principal : Panier vidé -->
+          <button type="button" id="btn-emptied" class="w-full min-h-14 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-lg rounded bg-primary text-on-primary font-headline text-title-lg hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="title-lg">Panier vidé</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Arrêts suivants dans la tournée -->
+      <section aria-label="Arrêts suivants" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Arrêts suivants</h2>
+          <span id="remaining-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">5 restants</span>
+        </div>
+
+        <ol id="next-stops-list" class="flex flex-col gap-gutter-sm">
+          <li class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span data-design-text-token="mono-md" class="w-8 h-8 rounded-full bg-vider text-on-vider font-mono text-mono-md flex items-center justify-center shrink-0 tabular-nums">2</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Rood-Wooko — Entrée Est</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">89 % · 1,4 km</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-headline-md text-vider shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">error</span>
+          </li>
+
+          <li class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span data-design-text-token="mono-md" class="w-8 h-8 rounded-full bg-vider text-on-vider font-mono text-mono-md flex items-center justify-center shrink-0 tabular-nums">3</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Canal Mogho Naaba — Pont</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">84 % · 2,9 km</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-headline-md text-vider shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">error</span>
+          </li>
+
+          <li class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span data-design-text-token="mono-md" class="w-8 h-8 rounded-full bg-surveiller text-on-surveiller font-mono text-mono-md flex items-center justify-center shrink-0 tabular-nums">4</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Av. Charles de Gaulle — Zogona</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">74 % · 4,2 km</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-headline-md text-surveiller shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">warning</span>
+          </li>
+        </ol>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var stops = [
+        { num: 1, name: "Av. Kwamé N'Krumah — Nord", fill: 94, dist: '450 m', state: 'vider' },
+        { num: 2, name: 'Rood-Wooko — Entrée Est', fill: 89, dist: '1,4 km', state: 'vider' },
+        { num: 3, name: 'Canal Mogho Naaba — Pont', fill: 84, dist: '1,5 km', state: 'vider' },
+        { num: 4, name: 'Av. Charles de Gaulle — Zogona', fill: 74, dist: '1,3 km', state: 'surveiller' },
+        { num: 5, name: 'Bd Thomas Sankara — Paspanga', fill: 68, dist: '1,9 km', state: 'surveiller' },
+        { num: 6, name: 'Rue de la Cathédrale — Sud', fill: 62, dist: '1,5 km', state: 'surveiller' }
+      ];
+      var idx = 0;
+
+      var btnEmptied = document.getElementById('btn-emptied');
+      if (btnEmptied) {
+        btnEmptied.addEventListener('click', function () {
+          if (idx < stops.length - 1) {
+            idx++;
+            var s = stops[idx];
+            document.getElementById('step-counter').textContent = (idx + 1) + ' / ' + stops.length;
+            document.getElementById('current-name').textContent = s.name;
+            document.getElementById('current-distance').textContent = s.dist;
+            document.getElementById('current-fill-text').textContent = s.fill + ' %';
+            var bar = document.getElementById('current-fill-bar');
+            bar.style.width = s.fill + '%';
+            var rem = stops.length - 1 - idx;
+            document.getElementById('remaining-count').textContent = rem + (rem > 1 ? ' restants' : ' restant');
+
+            if (s.state === 'surveiller') {
+              bar.className = 'h-full rounded-full bg-surveiller';
+              document.getElementById('current-fill-text').className = 'font-display text-display-lg-mobile text-surveiller tabular-nums';
+              document.getElementById('current-badge').className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surveiller-container text-on-surveiller-container';
+              document.getElementById('current-badge-icon').className = 'material-symbols-outlined text-title-md text-surveiller';
+              document.getElementById('current-badge-icon').textContent = 'warning';
+              document.getElementById('current-badge-label').textContent = 'À surveiller';
+            }
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

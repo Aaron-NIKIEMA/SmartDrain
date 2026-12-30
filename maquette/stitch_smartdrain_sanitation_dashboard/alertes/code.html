@@ -1,0 +1,524 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alertes — SmartDrain Ouagadougou</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#004442',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0B5D5B',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#4A6362',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#CAE5E3',
+        'on-secondary-container': '#061F1E',
+        'tertiary': '#5F2F16',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#7B452A',
+        'on-tertiary-container': '#FFFFFF',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000B',
+        'background': '#F8FAF9',
+        'on-background': '#191C1C',
+        'surface': '#F8FAF9',
+        'surface-dim': '#D8DAD9',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F4F3',
+        'surface-container': '#ECEEED',
+        'surface-container-high': '#E6E9E8',
+        'surface-container-highest': '#E0E3E2',
+        'on-surface': '#191C1C',
+        'surface-variant': '#DAE5E3',
+        'on-surface-variant': '#3F4948',
+        'outline': '#6F7978',
+        'outline-variant': '#BEC9C7',
+        'inverse-surface': '#2E3131',
+        'inverse-on-surface': '#EFF1F0',
+        'inverse-primary': '#8ED3CF',
+        'normal': '#006D30',
+        'on-normal': '#FFFFFF',
+        'normal-container': '#DCFCE7',
+        'on-normal-container': '#00210A',
+        'surveiller': '#C2410C',
+        'on-surveiller': '#FFFFFF',
+        'surveiller-container': '#FFEDD5',
+        'on-surveiller-container': '#390C00',
+        'vider': '#B91C1C',
+        'on-vider': '#FFFFFF',
+        'vider-container': '#FFDAD6',
+        'on-vider-container': '#410002',
+        'muet': '#444747',
+        'on-muet': '#FFFFFF',
+        'muet-container': '#E0E3E2',
+        'on-muet-container': '#191C1C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-[224px_1fr]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Barre latérale gauche -->
+    <aside class="bg-surface-container-lowest border-b lg:border-b-0 lg:border-r border-outline-variant flex flex-col justify-between p-gutter-lg lg:min-h-[1024px]" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Marque -->
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">water_damage</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-lg" class="font-headline text-title-lg text-primary leading-none">SmartDrain</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Ouagadougou</span>
+            </div>
+          </div>
+          <button type="button" id="mobile-menu-btn" aria-label="Afficher le menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant text-on-surface hover:bg-surface-container">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+
+        <!-- Navigation principale -->
+        <nav id="primary-nav" aria-label="Navigation principale" class="hidden lg:flex flex-col gap-gutter-xs">
+          <a href="../carte/Carte.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">map</span>
+            <span data-design-text-token="label-lg">Carte</span>
+          </a>
+
+          <a href="../tournee/Tournee.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">route</span>
+            <span data-design-text-token="label-lg">Tournée</span>
+          </a>
+
+          <a href="#alertes" aria-current="page" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">notifications_active</span>
+              <span data-design-text-token="label-lg">Alertes</span>
+            </span>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-xs rounded-full bg-primary-container text-on-primary-container font-mono text-mono-sm tabular-nums">
+              <span data-design-text-token="mono-sm">6</span>
+            </span>
+          </a>
+
+          <a href="#historique" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg">Historique</span>
+          </a>
+
+          <a href="#points" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">location_on</span>
+            <span data-design-text-token="label-lg">Points</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Pied de barre latérale -->
+      <div class="hidden lg:flex flex-col gap-gutter-sm pt-gutter-lg border-t border-outline-variant">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">engineering</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Équipe Centre</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Assainissement</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Zone principale -->
+    <div class="flex flex-col min-w-0 bg-surface">
+
+      <!-- En-tête de page -->
+      <header class="bg-surface-container-lowest border-b border-outline-variant px-gutter-xl py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-baseline gap-gutter-md">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Alertes</h1>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">6 ouvertes · 4 résolues</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-primary font-label text-label-md hover:bg-surface-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+            <span data-design-text-token="label-md">Actualiser</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Contenu principal : Filtres + Liste des alertes -->
+      <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-lg max-w-5xl w-full">
+
+        <!-- Filtres Ouvertes / Résolues -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div role="tablist" aria-label="Filtrer les alertes" class="inline-flex items-center gap-gutter-sm">
+            <button type="button" role="tab" aria-selected="true" data-filter="ouvertes" class="filter-tab inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Ouvertes</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">(6)</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="resolues" class="filter-tab inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Résolues</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">(4)</span>
+            </button>
+          </div>
+          <span id="alerts-count-label" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">6 alertes en attente d&#39;intervention</span>
+        </div>
+
+        <!-- Liste des alertes ouvertes -->
+        <section id="panel-ouvertes" aria-label="Alertes ouvertes" class="flex flex-col gap-gutter-sm">
+
+          <!-- Alerte 1 : Panier à vider -->
+          <article class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg grid grid-cols-1 md:grid-cols-[180px_1fr_auto] items-center gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-vider" aria-hidden="true">delete_sweep</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Panier à vider</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <div class="flex flex-wrap items-baseline gap-gutter-sm">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Av. Kwamé N&#39;Krumah — Nord</h2>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">#OUA-014</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Remplissage à 94 % · Hauteur d&#39;eau 48 cm</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-md md:justify-end">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">il y a 3 min</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-vider-container text-on-vider-container shrink-0">
+                <span class="material-symbols-outlined text-body-md text-vider" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">error</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">À vider</span>
+              </span>
+            </div>
+          </article>
+
+          <!-- Alerte 2 : Niveau d'eau élevé -->
+          <article class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg grid grid-cols-1 md:grid-cols-[180px_1fr_auto] items-center gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-vider" aria-hidden="true">water</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Niveau d&#39;eau élevé</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <div class="flex flex-wrap items-baseline gap-gutter-sm">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Rood-Wooko — Entrée Est</h2>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">#OUA-008</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Hauteur d&#39;eau 41 cm · Remplissage à 89 %</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-md md:justify-end">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">il y a 6 min</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-vider-container text-on-vider-container shrink-0">
+                <span class="material-symbols-outlined text-body-md text-vider" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">error</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">À vider</span>
+              </span>
+            </div>
+          </article>
+
+          <!-- Alerte 3 : Niveau d'eau élevé -->
+          <article class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg grid grid-cols-1 md:grid-cols-[180px_1fr_auto] items-center gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-surveiller" aria-hidden="true">water</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Niveau d&#39;eau élevé</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <div class="flex flex-wrap items-baseline gap-gutter-sm">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Av. Charles de Gaulle — Zogona</h2>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">#OUA-019</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Hauteur d&#39;eau 28 cm · Remplissage à 74 %</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-md md:justify-end">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">il y a 9 min</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surveiller-container text-on-surveiller-container shrink-0">
+                <span class="material-symbols-outlined text-body-md text-surveiller" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">warning</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">À surveiller</span>
+              </span>
+            </div>
+          </article>
+
+          <!-- Alerte 4 : Panier à vider -->
+          <article class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg grid grid-cols-1 md:grid-cols-[180px_1fr_auto] items-center gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-vider" aria-hidden="true">delete_sweep</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Panier à vider</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <div class="flex flex-wrap items-baseline gap-gutter-sm">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Canal Mogho Naaba — Pont</h2>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">#OUA-021</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Remplissage à 84 % · Hauteur d&#39;eau 36 cm</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-md md:justify-end">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">il y a 11 min</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-vider-container text-on-vider-container shrink-0">
+                <span class="material-symbols-outlined text-body-md text-vider" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">error</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">À vider</span>
+              </span>
+            </div>
+          </article>
+
+          <!-- Alerte 5 : Capteur muet -->
+          <article class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg grid grid-cols-1 md:grid-cols-[180px_1fr_auto] items-center gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-muet" aria-hidden="true">sensors_off</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Capteur muet</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <div class="flex flex-wrap items-baseline gap-gutter-sm">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Av. de l&#39;Indépendance — Ouest</h2>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">#OUA-011</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Aucune trame reçue depuis 06:42</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-md md:justify-end">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">depuis 3 h</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-muet-container text-on-muet-container shrink-0">
+                <span class="material-symbols-outlined text-body-md text-muet" aria-hidden="true">sensors_off</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Capteur muet</span>
+              </span>
+            </div>
+          </article>
+
+          <!-- Alerte 6 : Capteur muet -->
+          <article class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg grid grid-cols-1 md:grid-cols-[180px_1fr_auto] items-center gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-muet" aria-hidden="true">sensors_off</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Capteur muet</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <div class="flex flex-wrap items-baseline gap-gutter-sm">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Secteur 5 — Carrefour Est</h2>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">#OUA-032</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Aucune trame reçue depuis 04:42</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-md md:justify-end">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">depuis 5 h</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-muet-container text-on-muet-container shrink-0">
+                <span class="material-symbols-outlined text-body-md text-muet" aria-hidden="true">sensors_off</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Capteur muet</span>
+              </span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Liste des alertes résolues -->
+        <section id="panel-resolues" aria-label="Alertes résolues" hidden class="flex flex-col gap-gutter-sm">
+          <article class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg grid grid-cols-1 md:grid-cols-[180px_1fr_auto] items-center gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-normal" aria-hidden="true">delete_sweep</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Panier à vider</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <div class="flex flex-wrap items-baseline gap-gutter-sm">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Koulouba — Place de la Nation</h2>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">#OUA-005</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Vidage effectué par Équipe Centre</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-md md:justify-end">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">il y a 1 h</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-normal-container text-on-normal-container shrink-0">
+                <span class="material-symbols-outlined text-body-md text-normal" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Normal</span>
+              </span>
+            </div>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg grid grid-cols-1 md:grid-cols-[180px_1fr_auto] items-center gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-normal" aria-hidden="true">water</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Niveau d&#39;eau élevé</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <div class="flex flex-wrap items-baseline gap-gutter-sm">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Secteur 1 — Rue du Commerce</h2>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">#OUA-016</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Écoulement rétabli à 8 cm</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-md md:justify-end">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">il y a 2 h</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-normal-container text-on-normal-container shrink-0">
+                <span class="material-symbols-outlined text-body-md text-normal" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Normal</span>
+              </span>
+            </div>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg grid grid-cols-1 md:grid-cols-[180px_1fr_auto] items-center gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-normal" aria-hidden="true">sensors_off</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Capteur muet</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <div class="flex flex-wrap items-baseline gap-gutter-sm">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Bd Thomas Sankara — Paspanga</h2>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">#OUA-003</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Signal GSM rétabli après redémarrage</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-md md:justify-end">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">il y a 4 h</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-normal-container text-on-normal-container shrink-0">
+                <span class="material-symbols-outlined text-body-md text-normal" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Normal</span>
+              </span>
+            </div>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg grid grid-cols-1 md:grid-cols-[180px_1fr_auto] items-center gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-normal" aria-hidden="true">delete_sweep</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Panier à vider</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <div class="flex flex-wrap items-baseline gap-gutter-sm">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Rue de la Cathédrale — Sud</h2>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">#OUA-027</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Vidage effectué lors de la tournée précédente</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-md md:justify-end">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">hier</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-normal-container text-on-normal-container shrink-0">
+                <span class="material-symbols-outlined text-body-md text-normal" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Normal</span>
+              </span>
+            </div>
+          </article>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.filter-tab');
+      var panelOuvertes = document.getElementById('panel-ouvertes');
+      var panelResolues = document.getElementById('panel-resolues');
+      var countLabel = document.getElementById('alerts-count-label');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-filter');
+          tabs.forEach(function (t) {
+            var isSelected = t.getAttribute('data-filter') === target;
+            t.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+            if (isSelected) {
+              t.classList.remove('bg-surface-container-lowest', 'border', 'border-outline-variant', 'text-on-surface', 'hover:bg-surface-container-low');
+              t.classList.add('bg-primary', 'text-on-primary');
+            } else {
+              t.classList.remove('bg-primary', 'text-on-primary');
+              t.classList.add('bg-surface-container-lowest', 'border', 'border-outline-variant', 'text-on-surface', 'hover:bg-surface-container-low');
+            }
+          });
+
+          if (target === 'ouvertes') {
+            panelOuvertes.hidden = false;
+            panelResolues.hidden = true;
+            countLabel.textContent = "6 alertes en attente d'intervention";
+          } else {
+            panelOuvertes.hidden = true;
+            panelResolues.hidden = false;
+            countLabel.textContent = '4 alertes clôturées récemment';
+          }
+        });
+      });
+
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var nav = document.getElementById('primary-nav');
+      if (menuBtn && nav) {
+        menuBtn.addEventListener('click', function () {
+          nav.classList.toggle('hidden');
+          nav.classList.toggle('flex');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

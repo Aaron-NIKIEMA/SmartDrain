@@ -1,0 +1,518 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Historique — SmartDrain Ouagadougou</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#004442',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0B5D5B',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#4A6362',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#CAE5E3',
+        'on-secondary-container': '#061F1E',
+        'tertiary': '#5F2F16',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#7B452A',
+        'on-tertiary-container': '#FFFFFF',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000B',
+        'background': '#F8FAF9',
+        'on-background': '#191C1C',
+        'surface': '#F8FAF9',
+        'surface-dim': '#D8DAD9',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F4F3',
+        'surface-container': '#ECEEED',
+        'surface-container-high': '#E6E9E8',
+        'surface-container-highest': '#E0E3E2',
+        'on-surface': '#191C1C',
+        'surface-variant': '#DAE5E3',
+        'on-surface-variant': '#3F4948',
+        'outline': '#6F7978',
+        'outline-variant': '#BEC9C7',
+        'inverse-surface': '#2E3131',
+        'inverse-on-surface': '#EFF1F0',
+        'inverse-primary': '#8ED3CF',
+        'normal': '#006D30',
+        'on-normal': '#FFFFFF',
+        'normal-container': '#DCFCE7',
+        'on-normal-container': '#00210A',
+        'surveiller': '#C2410C',
+        'on-surveiller': '#FFFFFF',
+        'surveiller-container': '#FFEDD5',
+        'on-surveiller-container': '#390C00',
+        'vider': '#B91C1C',
+        'on-vider': '#FFFFFF',
+        'vider-container': '#FFDAD6',
+        'on-vider-container': '#410002',
+        'muet': '#444747',
+        'on-muet': '#FFFFFF',
+        'muet-container': '#E0E3E2',
+        'on-muet-container': '#191C1C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-[224px_1fr]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Barre latérale gauche -->
+    <aside class="bg-surface-container-lowest border-b lg:border-b-0 lg:border-r border-outline-variant flex flex-col justify-between p-gutter-lg lg:min-h-[1024px]" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Marque -->
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">water_damage</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-lg" class="font-headline text-title-lg text-primary leading-none">SmartDrain</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Ouagadougou</span>
+            </div>
+          </div>
+          <button type="button" id="mobile-menu-btn" aria-label="Afficher le menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant text-on-surface hover:bg-surface-container">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+
+        <!-- Navigation principale -->
+        <nav id="primary-nav" aria-label="Navigation principale" class="hidden lg:flex flex-col gap-gutter-xs">
+          <a href="../carte/Carte.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">map</span>
+            <span data-design-text-token="label-lg">Carte</span>
+          </a>
+
+          <a href="../tournee/Tournee.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">route</span>
+            <span data-design-text-token="label-lg">Tournée</span>
+          </a>
+
+          <a href="../alertes/Alertes.html" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">notifications_active</span>
+              <span data-design-text-token="label-lg">Alertes</span>
+            </span>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-xs rounded-full bg-primary-container text-on-primary-container font-mono text-mono-sm tabular-nums">
+              <span data-design-text-token="mono-sm">6</span>
+            </span>
+          </a>
+
+          <a href="#historique" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg">Historique</span>
+          </a>
+
+          <a href="../points/Points.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">location_on</span>
+            <span data-design-text-token="label-lg">Points</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Pied de barre latérale -->
+      <div class="hidden lg:flex flex-col gap-gutter-sm pt-gutter-lg border-t border-outline-variant">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">engineering</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Équipe Centre</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Assainissement</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Zone principale -->
+    <div class="flex flex-col min-w-0 bg-surface">
+
+      <!-- En-tête de page -->
+      <header class="bg-surface-container-lowest border-b border-outline-variant px-gutter-xl py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-baseline gap-gutter-md">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Historique des relevés</h1>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">09:42</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-primary font-label text-label-md hover:bg-surface-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+            <span data-design-text-token="label-md">Actualiser</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Contenu principal -->
+      <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-lg max-w-6xl w-full">
+
+        <!-- Panier sélectionné + Filtre de période -->
+        <section aria-label="Sélection du panier et de la période" class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-lg">
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="basket-select" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Panier sélectionné</label>
+              <select id="basket-select" class="rounded border border-outline-variant bg-surface-container-low text-on-surface font-title text-title-md py-gutter-xs pl-gutter-md pr-gutter-xl focus:border-primary focus:ring-primary">
+                <option value="OUA-014" selected>Av. Kwamé N&#39;Krumah — Nord (#OUA-014)</option>
+                <option value="OUA-008">Rood-Wooko — Entrée Est (#OUA-008)</option>
+                <option value="OUA-021">Canal Mogho Naaba — Pont (#OUA-021)</option>
+                <option value="OUA-019">Av. Charles de Gaulle — Zogona (#OUA-019)</option>
+                <option value="OUA-005">Koulouba — Place de la Nation (#OUA-005)</option>
+              </select>
+            </div>
+
+            <div class="flex items-center gap-gutter-md pt-gutter-md sm:pt-0 sm:pl-gutter-md sm:border-l border-outline-variant">
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-vider-container text-on-vider-container shrink-0">
+                <span class="material-symbols-outlined text-body-md text-vider" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">error</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">À vider</span>
+              </span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">94 % · 48 cm</span>
+            </div>
+          </div>
+
+          <!-- Filtre période : 24 h, 7 jours, 30 jours -->
+          <div role="tablist" aria-label="Période d&#39;analyse" class="inline-flex items-center gap-gutter-xs bg-surface-container-low p-gutter-xs rounded border border-outline-variant">
+            <button type="button" role="tab" aria-selected="false" data-period="24h" class="period-tab px-gutter-md py-gutter-xs rounded font-label text-label-md text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">24 h</span>
+            </button>
+            <button type="button" role="tab" aria-selected="true" data-period="7j" class="period-tab px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">7 jours</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-period="30j" class="period-tab px-gutter-md py-gutter-xs rounded font-label text-label-md text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">30 jours</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Graphiques séparés : Remplissage (%) et Hauteur d'eau (cm) -->
+        <section aria-label="Graphiques de télémétrie" class="grid grid-cols-1 xl:grid-cols-2 gap-gutter-lg items-stretch">
+
+          <!-- Graphique 1 : Niveau de remplissage (%) avec ligne de seuil -->
+          <article class="h-full bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Niveau de remplissage (%)</h2>
+                <span id="fill-period-caption" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Évolution sur 7 jours · Seuil critique à 80 %</span>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-vider tabular-nums">Actuel : 94 %</span>
+            </header>
+
+            <div class="w-full">
+              <svg viewBox="0 0 560 220" class="w-full h-auto block" role="img" aria-label="Courbe du niveau de remplissage avec seuil critique à 80 %">
+                <!-- Grille horizontale -->
+                <g stroke="#E0E3E2" stroke-width="1">
+                  <line x1="44" y1="20" x2="540" y2="20"></line>
+                  <line x1="44" y1="56" x2="540" y2="56"></line>
+                  <line x1="44" y1="92" x2="540" y2="92"></line>
+                  <line x1="44" y1="128" x2="540" y2="128"></line>
+                  <line x1="44" y1="164" x2="540" y2="164"></line>
+                  <line x1="44" y1="190" x2="540" y2="190" stroke="#BEC9C7"></line>
+                </g>
+
+                <!-- Étiquettes axe Y -->
+                <g font-family="Spline Sans Mono, monospace" font-size="11" fill="#3F4948" text-anchor="end">
+                  <text x="38" y="24">100%</text>
+                  <text x="38" y="60">80%</text>
+                  <text x="38" y="96">60%</text>
+                  <text x="38" y="132">40%</text>
+                  <text x="38" y="168">20%</text>
+                  <text x="38" y="194">0%</text>
+                </g>
+
+                <!-- Ligne de seuil critique (80 %) -->
+                <line x1="44" y1="56" x2="540" y2="56" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="6 4"></line>
+                <rect x="404" y="38" width="132" height="16" rx="4" fill="#FFDAD6"></rect>
+                <text x="470" y="49" font-family="Instrument Sans, sans-serif" font-size="11" font-weight="600" fill="#93000B" text-anchor="middle">Seuil critique 80 %</text>
+
+                <!-- Aire et courbe de remplissage -->
+                <path id="fill-area" d="M 44 134 L 115 98 L 186 42 L 204 176 L 275 142 L 346 105 L 417 72 L 488 46 L 540 30 L 540 190 L 44 190 Z" fill="#CAE5E3" opacity="0.55"></path>
+                <polyline id="fill-line" points="44,134 115,98 186,42 204,176 275,142 346,105 417,72 488,46 540,30" fill="none" stroke="#004442" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+
+                <!-- Point critique final -->
+                <circle cx="540" cy="30" r="4.5" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1.5"></circle>
+
+                <!-- Étiquettes axe X -->
+                <g id="fill-x-labels" font-family="Spline Sans Mono, monospace" font-size="11" fill="#3F4948" text-anchor="middle">
+                  <text x="58" y="210">J-6</text>
+                  <text x="140" y="210">J-5</text>
+                  <text x="220" y="210">J-4</text>
+                  <text x="300" y="210">J-3</text>
+                  <text x="380" y="210">J-2</text>
+                  <text x="460" y="210">Hier</text>
+                  <text x="530" y="210">Auj.</text>
+                </g>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Graphique 2 : Hauteur d'eau (cm) séparé -->
+          <article class="h-full bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Hauteur d&#39;eau (cm)</h2>
+                <span id="water-period-caption" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Évolution sur 7 jours · Capteur ultrason</span>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">Actuel : 48 cm</span>
+            </header>
+
+            <div class="w-full">
+              <svg viewBox="0 0 560 220" class="w-full h-auto block" role="img" aria-label="Courbe de la hauteur d&#39;eau en centimètres">
+                <!-- Grille horizontale -->
+                <g stroke="#E0E3E2" stroke-width="1">
+                  <line x1="44" y1="20" x2="540" y2="20"></line>
+                  <line x1="44" y1="62" x2="540" y2="62"></line>
+                  <line x1="44" y1="105" x2="540" y2="105"></line>
+                  <line x1="44" y1="148" x2="540" y2="148"></line>
+                  <line x1="44" y1="190" x2="540" y2="190" stroke="#BEC9C7"></line>
+                </g>
+
+                <!-- Étiquettes axe Y -->
+                <g font-family="Spline Sans Mono, monospace" font-size="11" fill="#3F4948" text-anchor="end">
+                  <text x="38" y="24">60</text>
+                  <text x="38" y="66">45</text>
+                  <text x="38" y="109">30</text>
+                  <text x="38" y="152">15</text>
+                  <text x="38" y="194">0</text>
+                </g>
+
+                <!-- Aire et courbe hauteur d'eau -->
+                <path id="water-area" d="M 44 156 L 115 142 L 186 112 L 204 162 L 275 152 L 346 130 L 417 94 L 488 70 L 540 54 L 540 190 L 44 190 Z" fill="#DAE5E3" opacity="0.6"></path>
+                <polyline id="water-line" points="44,156 115,142 186,112 204,162 275,152 346,130 417,94 488,70 540,54" fill="none" stroke="#0B5D5B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+
+                <!-- Point actuel -->
+                <circle cx="540" cy="54" r="4.5" fill="#0B5D5B" stroke="#FFFFFF" stroke-width="1.5"></circle>
+
+                <!-- Étiquettes axe X -->
+                <g id="water-x-labels" font-family="Spline Sans Mono, monospace" font-size="11" fill="#3F4948" text-anchor="middle">
+                  <text x="58" y="210">J-6</text>
+                  <text x="140" y="210">J-5</text>
+                  <text x="220" y="210">J-4</text>
+                  <text x="300" y="210">J-3</text>
+                  <text x="380" y="210">J-2</text>
+                  <text x="460" y="210">Hier</text>
+                  <text x="530" y="210">Auj.</text>
+                </g>
+              </svg>
+            </div>
+          </article>
+        </section>
+
+        <!-- Liste des vidages passés -->
+        <section aria-label="Vidages passés" class="bg-surface-container-lowest border border-outline-variant rounded overflow-hidden">
+          <div class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Vidages passés</h2>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">4 interventions</span>
+          </div>
+
+          <div class="divide-y divide-outline-variant">
+            <div class="px-gutter-lg py-gutter-md grid grid-cols-1 sm:grid-cols-[180px_1fr_140px_120px] items-center gap-gutter-md">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">26 déc. · 08:15</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Équipe Centre — Collecte planifiée</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Avant : 91 % · 42 cm</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-normal-container text-on-normal-container justify-self-start sm:justify-self-end">
+                <span class="material-symbols-outlined text-body-md text-normal" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Normal</span>
+              </span>
+            </div>
+
+            <div class="px-gutter-lg py-gutter-md grid grid-cols-1 sm:grid-cols-[180px_1fr_140px_120px] items-center gap-gutter-md">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">21 déc. · 10:40</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Équipe Centre — Alerte débordement</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Avant : 87 % · 39 cm</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-normal-container text-on-normal-container justify-self-start sm:justify-self-end">
+                <span class="material-symbols-outlined text-body-md text-normal" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Normal</span>
+              </span>
+            </div>
+
+            <div class="px-gutter-lg py-gutter-md grid grid-cols-1 sm:grid-cols-[180px_1fr_140px_120px] items-center gap-gutter-md">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">16 déc. · 07:50</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Équipe Nord — Collecte planifiée</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Avant : 84 % · 31 cm</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-normal-container text-on-normal-container justify-self-start sm:justify-self-end">
+                <span class="material-symbols-outlined text-body-md text-normal" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Normal</span>
+              </span>
+            </div>
+
+            <div class="px-gutter-lg py-gutter-md grid grid-cols-1 sm:grid-cols-[180px_1fr_140px_120px] items-center gap-gutter-md">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">11 déc. · 09:05</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Équipe Centre — Collecte planifiée</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Avant : 89 % · 35 cm</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-normal-container text-on-normal-container justify-self-start sm:justify-self-end">
+                <span class="material-symbols-outlined text-body-md text-normal" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Normal</span>
+              </span>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var datasets = {
+        '24h': {
+          captionFill: 'Évolution sur 24 heures · Seuil critique à 80 %',
+          captionWater: 'Évolution sur 24 heures · Capteur ultrason',
+          fillLine: '44,82 115,78 186,68 258,64 330,55 402,48 472,38 540,30',
+          fillArea: 'M 44 82 L 115 78 L 186 68 L 258 64 L 330 55 L 402 48 L 472 38 L 540 30 L 540 190 L 44 190 Z',
+          waterLine: '44,112 115,104 186,96 258,88 330,80 402,70 472,62 540,54',
+          waterArea: 'M 44 112 L 115 104 L 186 96 L 258 88 L 330 80 L 402 70 L 472 62 L 540 54 L 540 190 L 44 190 Z',
+          labels: ['10h', '14h', '18h', '22h', '02h', '06h', '09h']
+        },
+        '7j': {
+          captionFill: 'Évolution sur 7 jours · Seuil critique à 80 %',
+          captionWater: 'Évolution sur 7 jours · Capteur ultrason',
+          fillLine: '44,134 115,98 186,42 204,176 275,142 346,105 417,72 488,46 540,30',
+          fillArea: 'M 44 134 L 115 98 L 186 42 L 204 176 L 275 142 L 346 105 L 417 72 L 488 46 L 540 30 L 540 190 L 44 190 Z',
+          waterLine: '44,156 115,142 186,112 204,162 275,152 346,130 417,94 488,70 540,54',
+          waterArea: 'M 44 156 L 115 142 L 186 112 L 204 162 L 275 152 L 346 130 L 417 94 L 488 70 L 540 54 L 540 190 L 44 190 Z',
+          labels: ['J-6', 'J-5', 'J-4', 'J-3', 'J-2', 'Hier', 'Auj.']
+        },
+        '30j': {
+          captionFill: 'Évolution sur 30 jours · Seuil critique à 80 %',
+          captionWater: 'Évolution sur 30 jours · Capteur ultrason',
+          fillLine: '44,148 115,52 135,172 220,64 240,174 335,44 355,176 450,74 540,30',
+          fillArea: 'M 44 148 L 115 52 L 135 172 L 220 64 L 240 174 L 335 44 L 355 176 L 450 74 L 540 30 L 540 190 L 44 190 Z',
+          waterLine: '44,150 115,118 135,164 220,110 240,160 335,96 355,156 450,92 540,54',
+          waterArea: 'M 44 150 L 115 118 L 135 164 L 220 110 L 240 160 L 335 96 L 355 156 L 450 92 L 540 54 L 540 190 L 44 190 Z',
+          labels: ['1 déc', '6 déc', '11 déc', '16 déc', '21 déc', '26 déc', 'Auj.']
+        }
+      };
+
+      document.querySelectorAll('.period-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var p = tab.getAttribute('data-period');
+          var d = datasets[p];
+          if (!d) return;
+
+          document.querySelectorAll('.period-tab').forEach(function (t) {
+            var active = t.getAttribute('data-period') === p;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            if (active) {
+              t.classList.add('bg-primary', 'text-on-primary');
+              t.classList.remove('hover:bg-surface-container', 'text-on-surface');
+            } else {
+              t.classList.remove('bg-primary', 'text-on-primary');
+              t.classList.add('hover:bg-surface-container', 'text-on-surface');
+            }
+          });
+
+          document.getElementById('fill-period-caption').textContent = d.captionFill;
+          document.getElementById('water-period-caption').textContent = d.captionWater;
+          document.getElementById('fill-line').setAttribute('points', d.fillLine);
+          document.getElementById('fill-area').setAttribute('d', d.fillArea);
+          document.getElementById('water-line').setAttribute('points', d.waterLine);
+          document.getElementById('water-area').setAttribute('d', d.waterArea);
+
+          ['fill-x-labels', 'water-x-labels'].forEach(function (groupId) {
+            var texts = document.getElementById(groupId).querySelectorAll('text');
+            for (var i = 0; i < texts.length && i < d.labels.length; i++) {
+              texts[i].textContent = d.labels[i];
+            }
+          });
+        });
+      });
+
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var nav = document.getElementById('primary-nav');
+      if (menuBtn && nav) {
+        menuBtn.addEventListener('click', function () {
+          nav.classList.toggle('hidden');
+          nav.classList.toggle('flex');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
